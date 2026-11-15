@@ -18,13 +18,17 @@ bound to — without trusting the producer. Its cryptographic core is built and
 verified in public:
 
 - **Formally verified NTT over BabyBear** (the Plonky3 field): an exact
-  round-trip identity, machine-checked in Lean 4 — 101 theorems, zero `sorry`,
-  zero project axioms, enforced by a CI attestation gate.
+  round-trip identity, machine-checked in Lean 4 — 101 theorems, zero `sorryAx`,
+  zero project axioms **across the 11 audited build roots**, enforced by a CI
+  attestation gate. The `TraceCoreProver.lean` scaffold sits outside those roots
+  and is excluded from this figure.
   → [tscp-anchor](https://github.com/Cartilage-Stairwells/tscp-anchor)
   ([fast review mirror](https://github.com/Cartilage-Stairwells/tscp-anchor-review))
 - **SMT-verified AVX-512 + NEON kernels**: the production butterfly schedules
-  proven correct for every possible input — and the same checker catching a
-  deliberately broken variant. One command runs it:
+  proven correct for every canonical input over their lane-arithmetic schedules —
+  and the same checker catching a deliberately broken variant. Loop/control flow,
+  scalar tails and compiler codegen are covered by differential parity suites,
+  not by the proofs. One command runs it:
   → [avx512-butterfly-evidence](https://github.com/Cartilage-Stairwells/avx512-butterfly-evidence)
 - **Measured faster than Plonky3's own packed AVX-512 butterfly** on every host
   and size measured (1.006–2.12x, four named CPUs, sealed capture). Kernel-level
