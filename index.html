@@ -3,8 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TriumvirateCodexAI · TSCP — Receipts for Machine Claims</title>
-<meta name="description" content="TriumvirateCodexAI (TSCP): evidence-chain software for binding machine claims to artifacts, hashes and test records, with a machine-checked verification core.">
+<title>TSCP · Receipts for Machine Claims — evidence & artifacts</title>
+<meta name="description" content="TSCP (TriumvirateCodexAI): the evidence surface of the Trusted Supply Chain Protocol — receipts, scoped claims, benchmark records, and reviewer-access artifacts for machine-verified software claims.">
+<link rel="canonical" href="https://tscp.store/">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon.png">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TSCP · TriumvirateCodexAI">
+<meta property="og:title" content="TSCP — Receipts for Machine Claims">
+<meta property="og:description" content="Every claim, with its receipt attached: evidence chains, a machine-checked core, and on-chain anchoring.">
+<meta property="og:url" content="https://tscp.store/">
+<meta property="og:image" content="https://tscp.store/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TSCP — Receipts for Machine Claims">
+<meta name="twitter:description" content="Every claim, with its receipt attached: evidence chains, a machine-checked core, and on-chain anchoring.">
+<meta name="twitter:image" content="https://tscp.store/og-card.png">
 <style>
   :root{
     --paper:#f7f5f0; --ink:#211d18; --soft:#6b655c; --line:#d8d2c6;
@@ -19,7 +38,7 @@
   header{margin-bottom:72px}
   .brand{font-family:var(--mono);font-size:13px;letter-spacing:.25em;
          text-transform:uppercase;color:var(--soft);margin-bottom:20px}
-  h1{font-size:56px;line-height:1.05;font-weight:400;letter-spacing:-.01em}
+  h1{font-size:clamp(2.2rem,9vw,3.5rem);line-height:1.05;font-weight:400;letter-spacing:-.01em}
   .tagline{font-size:24px;font-style:italic;color:var(--soft);margin:14px 0 26px}
   .lede{font-size:18px;max-width:56ch}
   h2{font-size:28px;font-weight:400;margin:72px 0 18px}
@@ -35,7 +54,7 @@
   .receipt .rc{letter-spacing:.18em;text-align:center;text-transform:uppercase;
                color:var(--soft);margin-bottom:14px}
   .receipt .row{display:flex;justify-content:space-between;gap:16px}
-  .receipt .row span:last-child{text-align:right;white-space:nowrap}
+  .receipt .row span:last-child{text-align:right}
   .receipt .sep{border-top:1px dashed var(--line);margin:12px 0}
   .receipt .notclaimed li{list-style:none;padding:3px 0}
   .receipt .notclaimed{margin:0}
@@ -46,25 +65,40 @@
   footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--line);
          font-family:var(--mono);font-size:12px;color:var(--soft);
          display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:400px){
+    .receipt{font-size:11px;padding:20px 16px}
+    .receipt .row{flex-direction:column;gap:2px}
+    .receipt .row span:last-child{text-align:left}
+  }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "TriumvirateCodexAI",
-  "alternateName": "TSCP",
-  "url": "https://triumviratecodex.com",
-  "description": "Evidence-chain software binding machine claims to artifacts, hashes and test records, with a machine-checked verification core.",
-  "telephone": "+19513705363",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Menifee",
-    "addressRegion": "CA",
-    "addressCountry": "US"
-  },
-  "sameAs": [
-    "https://github.com/Cartilage-Stairwells",
-    "https://www.instagram.com/seansanguis/"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "TriumvirateCodexAI",
+      "alternateName": ["TSCP", "Trusted Supply Chain Protocol"],
+      "url": "https://tscp.store",
+      "logo": "https://tscp.store/favicon.png",
+      "description": "Evidence-chain software binding machine claims to artifacts, hashes and test records, with a machine-checked verification core.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Menifee",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://triumviratecodex.com",
+        "https://github.com/Cartilage-Stairwells",
+        "https://www.instagram.com/seansanguis/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "TSCP — Receipts for Machine Claims",
+      "url": "https://tscp.store"
+    }
   ]
 }
 </script>
@@ -102,7 +136,10 @@
     <li><strong>A machine-checked core.</strong> The critical arithmetic
     (Montgomery reduction) is verified in Lean 4, with exact, file-scoped counts
     published below.</li>
-    <li><strong>On-chain anchoring.</strong> Evidence digests are anchored on the Sepolia testnet, providing a public reference against which later record changes can be detected.</li>
+    <li><strong>On-chain anchoring.</strong> Evidence digests are anchored on the
+    <a href="https://sepolia.etherscan.io/address/0x6FDB70F31E4815bE866Fd6aDD32802f90F9B5E06">Sepolia
+    testnet anchor contract</a>, providing a public reference against which later record
+    changes can be detected.</li>
     <li><strong>Public review packages.</strong> Reviewer-access software, benchmarks, and the evidence chain are public under Apache-2.0. Some additional development and proof sources remain private.</li>
   </ul>
 </section>
@@ -153,9 +190,9 @@
 </section>
 
 <footer>
-  <span>TriumvirateCodexAI · triumviratecodex.com · 2026</span>
+  <span>TriumvirateCodexAI · tscp.store · 2026</span>
   <span>Claims are bound to their artifacts.</span>
-  <span class="nap">TriumvirateCodexAI · Menifee, CA · <a href="tel:+19513705363">(951) 370-5363</a></span>
+  <span class="nap">TriumvirateCodexAI · Menifee, CA</span>
 </footer>
 
 </div>
